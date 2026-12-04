@@ -20,12 +20,12 @@ resource "tls_private_key" "this" {
 }
 
 resource "aws_key_pair" "this" {
-  key_name_prefix = "workshop-jenkins-"
+  key_name_prefix = "${var.instance_name}-"
   public_key      = tls_private_key.this.public_key_openssh
 }
 
 resource "aws_security_group" "this" {
-  name_prefix = "workshop-jenkins-"
+  name_prefix = "${var.instance_name}-"
   description = "SSH access to the workshop Jenkins host"
   vpc_id      = data.aws_subnet.this.vpc_id
 
@@ -41,7 +41,7 @@ resource "aws_security_group" "this" {
 }
 
 resource "aws_iam_role" "jenkins" {
-  name_prefix = "workshop-jenkins-"
+  name_prefix = "${var.instance_name}-"
   assume_role_policy = jsonencode({
     Version = "2012-10-17"
     Statement = [{
@@ -53,7 +53,7 @@ resource "aws_iam_role" "jenkins" {
 }
 
 resource "aws_iam_instance_profile" "jenkins" {
-  name_prefix = "workshop-jenkins-"
+  name_prefix = "${var.instance_name}-"
   role        = aws_iam_role.jenkins.name
 }
 
