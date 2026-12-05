@@ -76,7 +76,7 @@ resource "aws_instance" "this" {
   }
 
   tags = {
-    Name = "var.instance_name"
+    Name = var.instance_name
   }
 }
 
